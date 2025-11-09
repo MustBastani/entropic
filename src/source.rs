@@ -22,6 +22,14 @@ impl<'a, I: Iterator<Item = &'a u8>, E: EntropyScheme> Source<'a, I, E> {
         }
     }
 
+    pub fn iterator_mut(&mut self) -> &mut I {
+        &mut self.iter
+    }
+
+    pub fn iterator(&self) -> &I {
+        &self.iter
+    }
+
     /// Converts the passed bytes to an entropy object.
     #[inline]
     pub fn get_entropic<T: Entropic>(&mut self) -> Result<T, EntropicError> {
